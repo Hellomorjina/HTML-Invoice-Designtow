@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @media print {
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        .no-print {
+          display: none;
+        }
+        .invoice-container {
+          max-width: 100%;
+          margin: 0;
+          padding: 0.5in;
+          box-shadow: none;
+        }
+        @page {
+          size: letter;
+          margin: 0;
+        }
+      }
+
+      @media screen {
+        body {
+          background-color: #f3f4f6;
+        }
+      }
+
+      .invoice-container {
+        background: white;
+        max-width: 8.5in;
+        margin: 2rem auto;
+        padding: 0.75in;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background-color: #1e40af;
+        color: white;
+        font-weight: 600;
+        text-align: left;
+        padding: 12px;
+        border: 1px solid #1e3a8a;
+      }
+
+      td {
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+      }
+
+      tbody tr:nth-child(even) {
+        background-color: #f9fafb;
+      }
+
+      .total-row {
+        background-color: #eff6ff !important;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="invoice-container">
+      <div
+        class="flex justify-between items-start mb-8 pb-6 border-b-2 border-gray-300"
+      >
+        <div>
+          <img src="./img/logo.png" alt="Company Logo" class="mb-4" />
+          <div class="text-sm text-gray-600 leading-relaxed">
+            <p class="font-semibold text-gray-800" id="companyName">
+              Your Company Name
+            </p>
+            <p id="companyAddress1">123 Business Street</p>
+            <p id="companyAddress2">Suite 100</p>
+            <p id="companyCityStateZip">City, ST 12345</p>
+            <p id="companyPhone">Phone: (555) 123-4567</p>
+            <p id="companyEmail">Email: info@company.com</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <h1 class="text-4xl font-bold text-gray-800 mb-2">INVOICE</h1>
+          <div class="text-sm text-gray-600 leading-relaxed">
+            <p>
+              <span class="font-semibold text-gray-800">Invoice #:</span>
+              <span id="invoiceNumber">INV-2025-001</span>
+            </p>
+            <p>
+              <span class="font-semibold text-gray-800">Date:</span>
+              <span id="invoiceDate">01/06/2025</span>
+            </p>
+            <p>
+              <span class="font-semibold text-gray-800">Due Date:</span>
+              <span id="dueDate">01/31/2025</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      Bill To Section
+      <div class="mb-8">
+        <h2
+          class="text-lg font-bold text-gray-800 mb-3 pb-2 border-b border-gray-300"
+        >
+          BILL TO
+        </h2>
+        <div class="text-sm text-gray-700 leading-relaxed">
+          <p class="font-semibold text-gray-800 text-base" id="customerName">
+            Customer Name
+          </p>
+          <p id="customerCompany">Customer Company Inc.</p>
+          <p id="customerAddress1">456 Client Avenue</p>
+          <p id="customerAddress2">Floor 5</p>
+          <p id="customerCityStateZip">City, ST 54321</p>
+          <p id="customerPhone">Phone: (555) 987-6543</p>
+          <p id="customerEmail">Email: customer@email.com</p>
+        </div>
+      </div>
+
+      Items Table
+      <div class="mb-8">
+        <table>
+          <thead>
+            <tr>
+              <th class="w-12">#</th>
+              <th>Description</th>
+              <th class="w-24 text-right">Quantity</th>
+              <th class="w-32 text-right">Unit Price</th>
+              <th class="w-32 text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="invoiceItems">
+            Sample rows - these would be populated by your third-party software
+            <tr>
+              <td class="text-center">1</td>
+              <td>Professional Consulting Services</td>
+              <td class="text-right">10.00</td>
+              <td class="text-right">$150.00</td>
+              <td class="text-right">$1,500.00</td>
+            </tr>
+            <tr>
+              <td class="text-center">2</td>
+              <td>Software Development - Custom Module</td>
+              <td class="text-right">40.00</td>
+              <td class="text-right">$125.00</td>
+              <td class="text-right">$5,000.00</td>
+            </tr>
+            <tr>
+              <td class="text-center">3</td>
+              <td>Project Management Services</td>
+              <td class="text-right">20.00</td>
+              <td class="text-right">$100.00</td>
+              <td class="text-right">$2,000.00</td>
+            </tr>
+            <tr>
+              <td class="text-center">4</td>
+              <td>Technical Support & Maintenance</td>
+              <td class="text-right">15.00</td>
+              <td class="text-right">$80.00</td>
+              <td class="text-right">$1,200.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      Totals Section
+      <div class="flex justify-end mb-8">
+        <div class="w-80">
+          <table class="text-sm">
+            <tr>
+              <td class="text-right font-semibold text-gray-700 py-2">
+                Subtotal:
+              </td>
+              <td class="text-right py-2 w-32" id="subtotal">$9,700.00</td>
+            </tr>
+            <tr>
+              <td class="text-right font-semibold text-gray-700 py-2">
+                Tax (<span id="taxRate">8.5</span>%):
+              </td>
+              <td class="text-right py-2" id="taxAmount">$824.50</td>
+            </tr>
+            <tr>
+              <td class="text-right font-semibold text-gray-700 py-2">
+                Discount:
+              </td>
+              <td class="text-right py-2" id="discount">$0.00</td>
+            </tr>
+            <tr class="total-row border-t-2 border-gray-400">
+              <td class="text-right font-bold text-gray-800 py-3 text-base">
+                TOTAL DUE:
+              </td>
+              <td
+                class="text-right font-bold text-gray-800 py-3 text-lg"
+                id="totalDue"
+              >
+                $10,524.50
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      Payment Terms & Notes
+      <div class="border-t-2 border-gray-300 pt-6">
+        <div class="mb-4">
+          <h3 class="font-bold text-gray-800 mb-2">Payment Terms</h3>
+          <p class="text-sm text-gray-600 leading-relaxed" id="paymentTerms">
+            Payment is due within 30 days of invoice date. Please make checks
+            payable to "Your Company Name" or remit payment via wire transfer to
+            the account details provided separately.
+          </p>
+        </div>
+        <div class="mb-4">
+          <h3 class="font-bold text-gray-800 mb-2">Notes</h3>
+          <p class="text-sm text-gray-600 leading-relaxed" id="invoiceNotes">
+            Thank you for your business. If you have any questions regarding
+            this invoice, please contact our accounting department at
+            accounting@company.com or call (555) 123-4567 ext. 101.
+          </p>
+        </div>
+      </div>
+
+      Footer
+      <div
+        class="text-center text-xs text-gray-500 mt-8 pt-4 border-t border-gray-200"
+      >
+        <p id="footerText">
+          This is a computer-generated invoice. For questions, please contact us
+          at the information provided above.
+        </p>
+      </div>
+
+      Print Button (hidden when printing)
+      <div class="no-print text-center mt-6">
+        <button
+          onclick="window.print()"
+          class="bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2 px-6 rounded"
+        >
+          Print Invoice
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
